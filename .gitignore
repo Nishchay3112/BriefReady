@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+_env
+.env.local
+__pycache__
+.pytest_cache
+.venv
+venv
+*.log
+.vscode
+graphify-out
+workspace.json
+workspacememory.*
