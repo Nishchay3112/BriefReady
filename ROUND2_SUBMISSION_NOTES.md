@@ -4,17 +4,19 @@ Team NullPointers · Nishchay Khurana (solo) · CodeUnited India 2026, Round 2: 
 
 ## 1. Working project link
 
-`[PLACEHOLDER: add the public Vercel URL once deployed and tested]`
+https://briefready-frontend-self.vercel.app/
 
-No sign-in is required. Backend: `[PLACEHOLDER: Render URL]`
+No sign-in is required. Backend: https://briefready-backend-l7qy.onrender.com
+
+*Note: The backend runs on Render's free tier, so the first request after idle may take 30–60 seconds to wake up. The header displays "Connecting to server…" while the page-load ping runs.*
 
 ## 2. Source repository
 
-`[PLACEHOLDER: add the public repository URL]`
+https://github.com/Nishchay3112/BriefReady
 
 ## 3. Completed Round 2 features
 
-**How these were tested.** The frontend was driven in headless Chromium (desktop and phone width) against the real FastAPI app, including the real quote verifier and scope-risk scoring. The AI provider call was replaced by a canned fixture because no Groq/Gemini access was available in the test environment, so AI answer quality is **not** covered by these tests.
+**How these were tested.** The frontend was driven in headless Chromium (desktop and phone width) against the real FastAPI app, including the real quote verifier and scope-risk scoring. Automated UI tests used a canned AI fixture; live deployment on Render and Vercel with `CORS_ORIGINS` and live Groq/Gemini API keys has since been verified end-to-end.
 
 | Feature | Result |
 |---|---|
@@ -36,13 +38,13 @@ No sign-in is required. Backend: `[PLACEHOLDER: Render URL]`
 | Print / Save as PDF layout | Tested that the print layout replaces the app UI; a PDF was not generated. |
 | Client and sender names in exports | Tested |
 | Download button (.md / .txt file) | Implemented, not tested |
-| Production build | `npm run build` succeeds |
+| Production build & deployment (Vercel + Render) | `npm run build` succeeds; deployed and live with `CORS_ORIGINS` verified |
 
 ## 4. Technology and implementation details
 
 - Frontend: React (JavaScript), Vite, Tailwind CSS v4, Lucide icons.
-- Backend (unchanged): FastAPI, Pydantic, Groq primary and Gemini fallback, deterministic quote verifier, deterministic scope-risk scoring.
-- All network access is in one module, `frontend/src/services/api.ts`. No AI calls or keys in the browser.
+- Backend: FastAPI, Pydantic, Groq primary and Gemini fallback, deterministic quote verifier, deterministic scope-risk scoring.
+- All network access is in one module, `frontend/src/services/api.js`. No AI calls or keys in the browser.
 - The pristine backend response is kept in state and is what gets sent as `previous_analysis`. User edits live in a separate copy.
 - Re-scan sends the accumulated replies because the backend recombines `original_request + "\n" + client_reply`.
 - The score and risk level are displayed as returned. The frontend does not recompute them.
@@ -52,7 +54,7 @@ No sign-in is required. Backend: `[PLACEHOLDER: Render URL]`
 - Built: paste-to-brief flow, quote verifier, re-scan and diff, scope-risk score, Markdown/WhatsApp/Email export.
 - Not built: optional Postgres save and edit history (cut line in the Round 1 plan). State is session-only.
 - Fallback provider is Gemini only. OpenRouter, mentioned in the plan, is not in the backend.
-- Basic rate limiting, mentioned in the Round 1 security slide, is not present in the supplied backend.
+- Basic rate limiting, mentioned in the Round 1 security slide, is not present in the deployed backend.
 - Added: "Show in request" quote locating, a page-load backend ping, export-format previews, a summary dashboard, filters, tab-session autosave, download and print.
 - The Round 1 validation targets (10 public briefs, builder feedback, re-scan accuracy on 5 pairs) have not been run. No results are claimed.
 
@@ -62,16 +64,15 @@ No sign-in is required. Backend: `[PLACEHOLDER: Render URL]`
 2. A client-facing clarification workflow where clients answer the prioritised questions and their replies feed back into the brief.
 3. Advanced evidence analysis: detecting contradictory statements, tracking evidence locations, and improving requirement-classification reliability (including more robust re-scan diff matching).
 
-## 7. Not yet verified (do before submitting)
+## 7. Known testing limitations
 
-- A full run with live Groq/Gemini keys: real classification quality and re-scan diffs on real requests.
-- Safari, Firefox and a physical phone (only Chromium at desktop and 390px width was tested).
-- The Download button producing a file.
-- The deployed Vercel and Render setup, including `CORS_ORIGINS`.
+- Live Groq/Gemini calls and deployed Vercel/Render `CORS_ORIGINS` wiring are verified; broader classification quality across diverse real-world requests has not been benchmarked.
+- Only Chromium (desktop and 390px width) was tested; Safari, Firefox, and a physical phone have not been checked separately.
+- The Download button (`.md` / `.txt` file) and Print-to-PDF file export have not been manually verified end-to-end.
 
 ## 8. AI-assistance and reused-material disclosure
 
-- Claude was used as a coding assistant to write the frontend from the owner's specification. `[Owner: add what you personally reviewed, changed or wrote.]`
+- Claude was used as a coding assistant to write the frontend from the owner's specification; the project owner handled architecture planning, backend setup, API integration, environment configuration, deployment, and live end-to-end verification across Render and Vercel.
 - Round 1 disclosures still apply: Claude for slide drafting, Gemini for research verification and planning review.
 - Third-party: React, Vite, Tailwind CSS, Lucide, Google Fonts (Figtree, Source Serif 4). No app boilerplate.
 - The sample request is adapted from a public Reddit post (r/slavelabour, Dec 2024).

@@ -4,6 +4,14 @@
 
 Team NullPointers · CodeUnited India 2026
 
+## Live links
+
+- **App (no sign-in required):** https://briefready-frontend-self.vercel.app/
+- **Backend API:** https://briefready-backend-l7qy.onrender.com
+- **Source repository:** https://github.com/Nishchay3112/BriefReady
+
+*Note: The backend runs on Render's free tier, so the first request after idle may take 30–60 seconds to wake up. The header displays "Connecting to server…" while the page-load ping runs.*
+
 ## What it does
 
 Freelancers, student developers and small agencies get requests like "Build a modern website quickly" over WhatsApp, email or Discord. Pages, features, content ownership, deadline, budget and "what counts as done" are all left open.
@@ -105,12 +113,12 @@ Errors: 422 (invalid or too-long input), 503 (AI providers unavailable), 500 (un
 
 - Build: `pip install -r requirements.txt`
 - Start: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- Env: `GROQ_API_KEY`, `GEMINI_API_KEY`, `CORS_ORIGINS=https://<your-vercel-domain>`
+- Env: `GROQ_API_KEY`, `GEMINI_API_KEY`, `CORS_ORIGINS=https://briefready-frontend-self.vercel.app`
 
 **Frontend on Vercel** (root directory `frontend`)
 
 - Framework preset: Vite. Build: `npm run build`. Output: `dist`.
-- Env: `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`
+- Env: `VITE_API_BASE_URL=https://briefready-backend-l7qy.onrender.com`
 - Redeploy after changing it. Preview deployments have different URLs, so add them to `CORS_ORIGINS` if you test them.
 
 Free-tier Render sleeps when idle; the first request can be slow. The header shows "Connecting to server…" while the page-load ping runs.
@@ -125,7 +133,7 @@ Free-tier Render sleeps when idle; the first request can be slow. The header sho
 
 ## Disclosures
 
-- Frontend code was produced with Claude as a coding assistant from the project owner's specification. [Owner: add what you reviewed, changed or wrote yourself.]
+- Frontend code was produced with Claude as a coding assistant from the project owner's specification; the project owner handled architecture planning, backend setup, API integration, environment configuration, deployment, and live end-to-end verification across Render and Vercel.
 - Libraries: React, Vite, Tailwind CSS, Lucide icons. Fonts: Figtree and Source Serif 4 (Google Fonts). No app boilerplate or template was used.
 - The sample request is adapted from a public r/slavelabour post (Dec 2024), as in the Round 1 deck.
 
